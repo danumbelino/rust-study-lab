@@ -10,11 +10,18 @@ It is written as a reference for my study workflow, so I can repeat the same pro
 
 Before working on a new activity, I make sure my local repository is synchronized with GitHub.
 
+
+
 ```bash
+git branch --show-current //list current
+git branch //list local
+git branch -r //list remote
 cd ~/Documentos/rust-study-lab
 git switch main
 git pull origin main
+
 ```
+
 
 ### Why this matters
 - `git switch main` puts me on the stable branch.
