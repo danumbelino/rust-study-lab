@@ -1,4 +1,4 @@
-# Activity 03 - Interactive Loop and Menu
+# Activity Interactive Loop and Menu
 
 This activity is part of my Rust Study Lab and focuses on creating an interactive command-line menu using loops, user input, pattern matching, and flow control.
 
