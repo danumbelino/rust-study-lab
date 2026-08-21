@@ -204,8 +204,8 @@ cargo run
 If you want to compile it manually, use:
 
 ```bash
-rustc src/main.rs -o activity06
-./activity06
+rustc src/main.rs 
+.
 ```
 
 ## Notes
