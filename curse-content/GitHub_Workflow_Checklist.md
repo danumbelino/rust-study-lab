@@ -10,8 +10,6 @@ It is written as a reference for my study workflow, so I can repeat the same pro
 
 Before working on a new activity, I make sure my local repository is synchronized with GitHub.
 
-
-
 ```bash
 git branch --show-current //list current
 git branch //list local
@@ -20,10 +18,36 @@ cd ~/Documentos/rust-study-lab
 git switch main
 git pull origin main
 
+#Create a new local projetc
+
+mkdir my-project && cd my-project
+
+#start a local repo
+
+git init
+
+# Create a README.md
+
+echo "# Meu Projeto" > README.md
+
+git add README.md
+
+git commit -m "first commit"
+
+#Create a remote repo
+
+# public
+
+gh repo create my-project --public --source=. --remote=origin --push
+
+# Or private
+
+gh repo create my-project --private --source=. --remote=origin --push
+
 ```
 
-
 ### Why this matters
+
 - `git switch main` puts me on the stable branch.
 - `git pull origin main` brings the latest remote changes to my machine.
 - This avoids starting from an outdated version of the project.
@@ -39,11 +63,13 @@ git switch -c feature/activity-01
 ```
 
 ### Why this matters
+
 - The branch keeps the work isolated.
 - It prevents unfinished changes from going directly into `main`.
 - It makes the history easier to understand later.
 
 ### Branch naming pattern
+
 - `feature/activity-01`
 - `feature/activity-02`
 - `feature/activity-03`
@@ -65,6 +91,7 @@ cd variable_and_types
 ```
 
 ### Why this matters
+
 - It helps me know exactly where the code belongs.
 - It keeps each exercise organized in its own place.
 
@@ -81,6 +108,7 @@ In Activity 01, I may change files such as:
 - `activities/01-variable-and-types/variable_and_types/src/main.rs`.
 
 ### Why this matters
+
 - Documentation explains the purpose of the repository.
 - Code changes show the practical exercise.
 - Notes help me remember what I learned.
@@ -96,6 +124,7 @@ git status
 ```
 
 ### Why this matters
+
 - It shows which files were modified.
 - It helps me confirm that only the expected files changed.
 - It prevents accidental commits.
@@ -111,6 +140,7 @@ git diff
 ```
 
 ### Why this matters
+
 - It shows the exact lines that changed.
 - It helps me catch mistakes before committing.
 - It gives me a quick review of the work.
@@ -126,6 +156,7 @@ git add .
 ```
 
 ### Why this matters
+
 - `git add .` prepares the changes for the next commit.
 - It collects the files from the current directory downward.
 - I usually run it from the repository root to avoid confusion.
@@ -159,6 +190,7 @@ git commit -m "refactor: improve age calculation logic"
 ```
 
 ### Why this matters
+
 - A commit is a saved checkpoint in the project history.
 - Small commits are easier to read and review.
 - Clear messages explain the intention of the change.
@@ -180,6 +212,7 @@ git push
 ```
 
 ### Why this matters
+
 - GitHub now has the branch.
 - I can open a pull request from it.
 - My work is backed up remotely.
@@ -194,11 +227,13 @@ On GitHub, I create a Pull Request:
 - Compare branch: `feature/activity-01`
 
 ### Suggested title
+
 ```text
 Activity 01: Variables and Types
 ```
 
 ### Suggested description
+
 ```md
 This pull request adds the first Rust study activity focused on variables, types, and conditional logic.
 
@@ -211,6 +246,7 @@ This repository is being used as a personal study lab to simulate a professional
 ```
 
 ### Why this matters
+
 - The PR explains the purpose of the work.
 - It gives review context.
 - It makes the repository look like a real team project.
@@ -230,6 +266,7 @@ Before merging, I check:
 - `target/` was not added by mistake.
 
 ### Why this matters
+
 - The PR is the final review gate before merge.
 - It helps me think like a reviewer.
 - It keeps the repository professional.
@@ -243,6 +280,7 @@ If everything looks good, I merge it on GitHub.
 After that, I can delete the branch if it is no longer needed.
 
 ### Cleanup commands after merge
+
 ```bash
 git switch main
 git pull origin main
@@ -251,6 +289,7 @@ git push origin --delete feature/activity-01
 ```
 
 ### Why this matters
+
 - `main` stays updated.
 - The feature branch is no longer needed.
 - The repository remains clean.
@@ -274,6 +313,7 @@ Example:
 ```
 
 ### Why this matters
+
 - It helps me remember the learning process.
 - It creates material for future review.
 - It improves my technical writing in English.
@@ -305,6 +345,7 @@ git push -u origin feature/activity-03
 ```
 
 ### Why this matters
+
 - Repetition builds confidence.
 - The workflow becomes automatic.
 - The repository grows in an organized way.
@@ -335,6 +376,7 @@ When I forget the process, I can remember this sequence:
 This workflow is intentionally simple.
 
 The purpose is not only to store code, but also to practice:
+
 - Rust fundamentals,
 - branch discipline,
 - clear commits,
